@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projek Daur Ulang PSU | By XI TKJ 3</title>
+  <meta name="description" content="Projek tentang daur ulang PSU (Power Supply Unit): latar belakang, metodologi pembongkaran aman, pemilahan komponen, dampak lingkungan, dan rekomendasi." />
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --bg-elev: #12141a;
+      --text: #eaf2f8;
+      --muted: #a0afbf;
+      --brand: #4fd1c5;
+      --brand-2: #7aa2f7;
+      --ok: #3ad29f;
+      --warn: #f6c177;
+      --danger: #ef6b73;
+      --card: #0f1117;
+      --border: #222733;
+      --code: #0b1020;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f8fb;
+        --bg-elev: #ffffff;
+        --text: #111827;
+        --muted: #475569;
+        --brand: #2563eb;
+        --brand-2: #14b8a6;
+        --ok: #16a34a;
+        --warn: #d97706;
+        --danger: #dc2626;
+        --card: #ffffff;
+        --border: #e5e7eb;
+        --code: #0f172a;
+        --shadow: 0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #0b0d14 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a{color: var(--brand); text-decoration: none}
+    a:hover{text-decoration: underline}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header.nav{
+      position:sticky; top:0; z-index:50;
+      background: color-mix(in oklab, var(--bg-elev) 80%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: radial-gradient(80% 80% at 30% 20%, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+    }
+    .nav-links{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:10px; border:1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg-elev), color-mix(in oklab, var(--bg-elev) 88%, #000));
+      color: var(--text); text-decoration:none; font-weight:600; box-shadow: var(--shadow);
+    }
+    .btn:hover{transform: translateY(-1px); text-decoration:none}
+    .btn.primary{background: linear-gradient(180deg, var(--brand), var(--brand-2)); color:#fff; border-color:transparent}
+    .hero{
+      padding:64px 0 24px;
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap:24px; align-items:center;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns: 1fr} }
+    .headline{font-size: clamp(28px, 5vw, 46px); line-height:1.1; margin:0 0 12px}
+    .sub{color: var(--muted); margin:0 0 18px}
+    .card{
+      background: linear-gradient(180deg, var(--card), color-mix(in oklab, var(--card) 85%, #000));
+      border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow: var(--shadow)
+    }
+    .kpi{display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:16px}
+    .kpi .item{padding:14px; border:1px dashed var(--border); border-radius:12px; text-align:center}
+    .kpi .num{font-weight:800; font-size:22px}
+    .illu{
+      aspect-ratio: 16/11; border-radius:16px; overflow:hidden; border:1px solid var(--border); position:relative; background:#0b1020;
+    }
+    .illu svg{position:absolute; inset:0; width:100%; height:100%}
+    .toc{position:sticky; top:76px}
+    main{display:grid; grid-template-columns: 280px 1fr; gap:24px; padding:18px 0 80px}
+    @media (max-width: 1100px){ main{grid-template-columns:1fr} .toc{position:static} }
+    .toc .card{position:sticky; top:88px}
+    .toc a{display:block; padding:8px 10px; border-radius:8px; color: var(--muted)}
+    .toc a.active, .toc a:hover{background: color-mix(in oklab, var(--brand) 12%, transparent); color: var(--text)}
+    section{scroll-margin-top:90px}
+    h2{font-size: clamp(22px, 3.4vw, 30px); margin:34px 0 10px}
+    h3{margin:20px 0 8px}
+    .grid{display:grid; gap:16px}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    @media (max-width: 780px){ .grid.cols-2, .grid.cols-3{grid-template-columns:1fr} }
+    .tag{display:inline-block; padding:3px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); font-size:12px}
+    .list-check{list-style:none; padding:0; margin:0}
+    .list-check li{padding-left:28px; position:relative; margin:8px 0}
+    .list-check li::before{content:"✔"; position:absolute; left:0; color: var(--ok)}
+    .warn{color: var(--warn)}
+    .danger{color: var(--danger); font-weight:600}
+    .accordion{border:1px solid var(--border); border-radius:12px; overflow:hidden}
+    .acc-item + .acc-item{border-top:1px solid var(--border)}
+    .acc-btn{width:100%; text-align:left; padding:14px 16px; background:transparent; color:var(--text); border:0; cursor:pointer; font-weight:600}
+    .acc-panel{max-height:0; overflow:hidden; transition:max-height .25s ease; background: color-mix(in oklab, var(--card) 92%, #000); padding:0 16px}
+    .acc-panel.open{padding: 0 16px 16px}
+    pre, code{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+    pre{background: color-mix(in oklab, var(--card) 90%, #000); border:1px solid var(--border); border-radius:12px; padding:12px; overflow:auto}
+    footer{border-top:1px solid var(--border); padding:22px 0; color: var(--muted)}
+    .muted{color: var(--muted)}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid var(--border)}
+    .toggle{cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>projek Daur Ulang PSU</div>
+      </div>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="btn" href="#BAB 1">BAB 1</a>
+        <a class="btn" href="#BAB 2">BAB 2</a>
+        <a class="btn" href="#hasil">Hasil</a>
+        <button id="themeToggle" class="btn" type="button" aria-pressed="false">
+          📒 <span class="toggle">Alur</span>
+        </button>
+        <a class="btn primary" href="#contact">contact admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container hero">
+    <div class="card">
+      <h1 class="headline">PROJEK <br/>Daur Ulang Power Supply Unit (PSU)</h1>
+      <p class="sub">PROJEK INI BERTUJUAN UNTUK MENCIPTAKAN KARYA ATAU SUATU BARANG YANG BERGUNA DAN BERNILAI AGAR BARANG YANG SUDAH TIDAK DIGUNAKAN LAGI BISA KITA MANFAATKAN MENJADI BARANG YANG BISA DI PAKAI KEMBALI DENGAN NILAI MULTIFUNGSI.</p>
+      <div class="kpi">
+        <div class="item" aria-label="Perkiraan Kandungan Logam">
+          <div class="num">TINGKAT KESULITAN</div>
+          <div class="muted">89%</div>
+        </div>
+        <div class="item" aria-label="Efisiensi Pemulihan">
+          <div class="num">TINGKAT KEBERHASILAN</div>
+          <div class="muted">97%</div>
+        </div>
+        <div class="item" aria-label="Keselamatan">
+          <div class="num">INSIDEN KECELAKAAN</div>
+          <div class="muted">45%</div>
+        </div>
+      </div>
+    </div>
+    <div class="illu card" role="img" aria-label="Ilustrasi eksploded PSU dengan komponen yang dapat didaur ulang">
+      <!-- Ilustrasi SVG sederhana -->
+      <svg viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#4fd1c5"/><stop offset="1" stop-color="#7aa2f7"/>
+          </linearGradient>
+        </defs>
+        <rect x="40" y="60" width="520" height="320" rx="18" fill="#10182a" stroke="#2b3344"/>
+        <rect x="70" y="90" width="220" height="120" rx="10" fill="#19233a" stroke="#2b3344"/>
+        <rect x="310" y="90" width="220" height="120" rx="10" fill="#1b2a3f" stroke="#2b3344"/>
+        <rect x="70" y="230" width="460" height="120" rx="10" fill="#0f2231" stroke="#2b3344"/>
+        <circle cx="670" cy="140" r="58" fill="url(#g1)"/>
+        <rect x="640" y="250" width="120" height="80" rx="8" fill="#171f2e" stroke="#2b3344"/>
+        <g fill="#2bd29f">
+          <rect x="90" y="260" width="40" height="10" rx="2"/>
+          <rect x="140" y="260" width="40" height="10" rx="2"/>
+          <rect x="190" y="260" width="40" height="10" rx="2"/>
+          
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <main class="container">
+    <aside class="toc" aria-label="Daftar Isi">
+      <div class="card">
+        <strong>Daftar Isi</strong>
+        <nav id="tocLinks" style="margin-top:10px"></nav>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="pill"> ⚠<span>BAHAYA !!!</span></div>
+        <p class="muted" style="margin:8px 0 0">
+          PSU menyimpan tegangan berbahaya dan aliran listrik yang tinggi. Selalu <span class="danger">cabut listrik</span>, tunggu pelepasan muatan, dan hindari kontak langsung dengan listrik beraliran tinggi.
+        </p>
+      </div>
+    </aside>
+
+    <article>
+      <section id="BAB 1" class="card">
+        <h1 class="headline">BAB 1</h1>
+        <h2>PENDAHULUAN</h2>
+        <p 1>
+          Seiring dengan perkembangan teknologi komputer, 
+          kebutuhan akan perangkat keras meningkat secara signifikan. 
+          Hal ini menyebabkan semakin banyak perangkat elektronik yang tidak terpakai 
+          dan berakhir menjadi limbah elektronik (e-waste). Salah satu komponen yang 
+          sering dianggap tidak berguna adalah Power Supply Unit (PSU).
+        </p 1>
+    <p 2>Padahal, PSU masih memiliki potensi besar untuk dimanfaatkan kembali.
+     Dengan sedikit modifikasi, PSU dapat digunakan sebagai catu daya laboratorium 
+     (bench power supply) yang mampu menghasilkan berbagai tegangan DC stabil,
+      seperti +12V, +5V, dan +3.3V. Hal ini dapat menunjang kegiatan praktikum
+      elektronika, perakitan alat sederhana, hingga keperluan pengisian daya perangkat
+       tertentu.</p 2>
+       <p 3>Dari latar belakang tersebut, kami melakukan sebuah proyek sederhana berupa 
+        daur ulang PSU komputer bekas menjadi bench power supply multifungsi.
+      </section>
+
+      <section id="TUJUAN" class="card">
+        <h2>TUJUAN</h2>
+        <p>
+        <ul class="">
+            <li>1.	Mengetahui cara membongkar dan memodifikasi PSU. </li>
+            <li>2.	Menciptakan produk baru yang bermanfaat dari PSU bekas. </li>
+            <li>3.	Mengurangi limbah elektronik dengan cara pemanfaatan kembali.</li>
+
+
+        </p>
+        <div class="grid cols-3">
+          <div class="tag">MEMBUKA USAHA</div>
+          <div class="tag">PEMANFAATAN LIMBAH ELEKTRO</div>
+          <div class="tag">MENCIPTAKAN KARYA</div>
+        </div>
+      </section>
+
+      <section id="MANFAAT" class="card">
+        
+        <h2>MANFAAT</h2>
+        <ul class="list-check">
+          <li>Bagi lingkungan: Mengurangi jumlah sampah elektronik.</li>
+          <li>Bagi pelajar/peneliti: Menambah pengetahuan mengenai kelistrikan dasar. </li>
+          <li>Bagi masyarakat: Mendapatkan sumber daya listrik alternatif dari barang bekas.</li>
+        </ul>
+      </section>
+
+      <section id="BAB 2" class="card">
+        <h1 class="headline">BAB 2</h1>
+        <h2>METODOLOGI PROJEK</h2>
+        <h3>DAUR ULANG PSU</h3>
+        <p>Beberapa penelitian dan eksperimen menunjukkan <strong>PSU</strong>,dapat dimanfaatkan kembali sebagai  <strong>bench power supply</strong>, <strong>charger baterai</strong>,atau <strong>power adaptor</strong>. Dengan sedikit modifikasi <strong>kabel</strong>, dan <strong>penambahan konektor</strong>,<strong>PSU</strong> menjadi Satu daya multifungsi.</p>
+        <h3>Material Utama</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Tinggi Nilai</strong>
+            <ul>
+              <li>Tembaga (lilitan trafo/induktor, kabel)</li>
+              <li>Aluminium (heatsink)</li>
+              <li>Besi/ferit (inti trafo/induktor)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Perlu Perhatian</strong>
+            <ul>
+              <li>PCB & timbal solder (butuh pengolahan khusus)</li>
+              <li>Kapasitor elektrolit (limbah B3)</li>
+              <li>Kabel berinsulasi PVC (pisah inti & selubung)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="metodologi" class="card">
+        <h2>Metodologi</h2>
+        <h3>Peralatan</h3>
+        <ul>
+          <li>Obeng set, tang, pemotong kabel</li>
+          <li>Multimeter, resistor 2K2</li>
+          <li>Bor, solder</li>
+        </ul>
+        <h3>Langkah kerja</h3>
+        <ol>
+          <li>identifikasi kabel PSU.</li>
+          <div>A. Kabel kuning: +12V</div>
+          </div>B. Kabel merah: +5V</div>
+            <div>C. Kabel oranye: +3.3V
+                <div>D. Kabel hitam: Ground</div>
+                <div>E. Kabel hijau: Power_ON (di-jumper ke ground untuk menyalakan PSU)</div>
+          <li>Pengujian awal.</li>
+          <div>A. ambungkan PSU ke listrik</div>
+          <div>B. Gunakan jumper untuk menghubungkan kabel hijau dengan hitam</div>
+          <div>C. Ukur tegangan keluaran dengan multimeter</div>
+          <li>modifikasi.</li>
+          <div>A. Potong kabel sesuai kebutuhan</div>
+          <div>B. Tambahkan terminal output (misalnya jack DC atau terminal sekrup)</div>
+          <div>C. Pasang resistor sebagai beban minimal agar tegangan stabil</div>
+          <li>finishing.</li>
+          <div>A. Rapikan kabel</div>
+          <div>B. Masukkan ke dalam box</div>
+          <div>C. Beri label pada masing-masing output tegangan</div>
+        </ol>
+        <h3>Skema Pemilahan</h3>
+        <div class="grid cols-3">
+          <div class="card">
+            <strong>komponen kecil</strong>
+            <p>seperti baut, resistor,LKO & sejenisnya (sisihkan agar tidak hilang).</p>
+          </div>
+          <div class="card">
+            <strong>komponen besar</strong>
+            <p>seperti PSU, dan komponen inti (pilah tempat yang tidak beralas aliran listrik).</p>
+          </div>
+          <div class="card">
+            <strong>alat</strong>
+            <p>seperti bor, obeng, tang, & lainya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="hasil" class="card">
+        <h2>Hasil & Pembahasan</h2>
+        <p>HASIL PENGOLAHAN PSU KOMPUTER BEKAS (ATX/AT):</p>
+        <pre aria-label="Tabel estimasi pemulihan (perkiraan)">
+Komponen            Catatan
+------------------------------------------------------------
+Kabel Kuning    → +12V (hasil ukur: 12.1V)
+Kabel Merah     → +5V (hasil ukur: 5.02V)
+Kabel Oranye    → +3.3V (hasil ukur: 3.31V)
+Kabel Hitam     → Ground (0V)               
+        </pre>
+        <p class="muted">Angka di atas adalah hasil dari pengolahan aliran listrik PSU sehingga bisa di presentasikan dan dapat di gunakan untuk kebutuhan.</p>
+      </section>
+
+      <section id="pembahasan" class="card">
+        <h2>pembahasan</h2>
+        <ul class="list-check">
+          <li>Proyek ini menunjukkan bahwa PSU bekas masih memiliki nilai guna tinggi.</li>
+          <li>Tegangan yang dihasilkan cukup stabil dengan sedikit ripple.</li>
+          <li class="">Kendala utama adalah ukuran PSU yang cukup besar dan tingkat kebisingan kipas</li>
+        </ul>
+      </section>
+
+      <section id="analisis manfaat" class="card">
+        <h2>analisis manfaat</h2>
+        <ol>
+          <li>PSU hasil daur ulang dapat menggantikan adaptor yang harganya lebih mahal.</li>
+          <li>Lebih ramah lingkungan karena mengurangi pembuangan elektronik.</li>
+          <li>dapat digunakan untuk cas bebagai alat dan untuk daya darurat.</li>
+          <li>Memberikan pemahaman praktis tentang sistem catu daya.</li>
+        </ol>
+      </section>
+
+      <section id="ANYQUESTION?" class="card">
+        <h2>BERDISKUSI</h2>
+        <div class="accordion" id="faqAcc">
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">Beri tahu kami apa yang belum kamu mengerti dari daur ulang PSU</button>
+            <div class="acc-panel" role="region" aria-hidden="true">
+              <p>Berisiko jika tanpa prosedur. Kapasitor primer bisa menyimpan ratusan volt. Ikuti langkah pelepasan muatan, gunakan APD, atau serahkan ke pusat daur ulang berizin.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">kasih saran kami untuk pengembangan seperti apa kedepannya untuk projek tersebut</button>
+            <div class="acc-panel" role="region" aria-hidden="true">
+              <p>Tembaga (lilitan & kabel) dan aluminium (heatsink). PCB bernilai jika diproses di fasilitas khusus.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" aria-expanded="false">pertanyaan atau saran lainya...................</button>
+            <div class="acc-panel" role="region" aria-hidden="true">
+              <p>Tidak. Pembakaran PVC melepas dioksin berbahaya. Gunakan <em>stripper</em> kabel atau serahkan pada pengolah yang memiliki granulator.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- KONTAK WHATSAPP -->
+      <section id="contact" class="card">
+    
+      <h2>Kontak</h2>
+      <p>Kami juga open JOKI tugas yang berhubungan dengan jurusan tkj dan informatika kurang lebihnya bisa Hubungi kami via WhatsApp :</p>
+<p>     👇</p>
+      <a class="btn primary" href="https://wa.me/6282146274342" target="_blank" rel="noopener">
+        💬 WhatsApp Kami
+      </a>
+      </section>
+
+      <section id="referensi" class="card">
+        <h2>KESIMPULAN</h2>
+        <ol>
+          <li>PSU bekas dapat didaur ulang menjadi catu daya multifungsi dengan output +12V, +5V, dan +3.3V.</li>
+          <li>Proses modifikasi relatif mudah dilakukan dengan peralatan sederhana.</li>
+          <li>Proyek ini mendukung upaya pengurangan limbah elektronik.</li>
+        </ol>
+        <p class="muted"></p></p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> PROJEK DAUR ULANG PSU — DIBUAT OLEH XI TKJ 3. <span class="muted"> SMK KARTANEGARA WATES Thn 2025-2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tema toggle (prefers-color-scheme aware)
+    const toggle = document.getElementById('themeToggle');
+    const applyTheme = (mode) => {
+      if(mode === 'light'){ document.documentElement.style.colorScheme = 'light'; document.body.dataset.theme='light'; }
+      else if(mode === 'dark'){ document.documentElement.style.colorScheme = 'dark'; document.body.dataset.theme='dark'; }
+      else { document.documentElement.style.colorScheme = ''; document.body.dataset.theme=''; }
+      localStorage.setItem('themePref', mode);
+    };
+    const saved = localStorage.getItem('themePref');
+    if(saved) applyTheme(saved);
+    toggle.addEventListener('click', () => {
+      const current = document.body.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      toggle.setAttribute('aria-pressed', String(next==='dark'));
+    });
+
+    // Buat daftar isi otomatis dari semua H2
+    const tocNav = document.getElementById('tocLinks');
+    const sections = Array.from(document.querySelectorAll('article section[id]'));
+    sections.forEach(sec => {
+      const a = document.createElement('a');
+      a.href = '#'+sec.id;
+      a.textContent = sec.querySelector('h2')?.textContent || sec.id;
+      tocNav.appendChild(a);
+    });
+
+    // Highlight tautan TOC saat scroll
+    // const obs = new IntersectionObserver((entries)) =>
+    
